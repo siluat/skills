@@ -1,0 +1,25 @@
+# siluat/skills
+
+AI Agent Skills following the [Agent Skills](https://agentskills.io) standard.
+
+## Available Skills
+
+| Skill | Description |
+|-------|-------------|
+| [color-contrast](skills/color-contrast/) | WCAG 2.1 color contrast checking via the `ccr` CLI |
+
+## Installation
+
+Install specific skills using the [skills CLI](https://skills.sh):
+
+```bash
+# List available skills
+npx skills add siluat/skills --list
+
+# Install a specific skill
+npx skills add siluat/skills --skill color-contrast
+```
+
+## License
+
+MIT
