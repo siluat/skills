@@ -1,0 +1,41 @@
+{
+  "skill_name": "mobile-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "mobile-review-workspace/test-files/LoginForm.svelte 파일을 모바일 리뷰해줘",
+      "expected_output": "inputmode 누락 3건(email, phone, age), mousemove 이벤트 1건, 터치 타겟 미달 1건(.small-link), 가상 키보드 관련 이슈(fixed 컨테이너 내 input) 발견",
+      "files": ["mobile-review-workspace/test-files/LoginForm.svelte"],
+      "assertions": [
+        {"name": "finds-missing-inputmode", "description": "email, phone, age input의 inputmode 누락을 지적"},
+        {"name": "finds-mousemove-event", "description": "mousemove 마우스 전용 이벤트 사용을 지적"},
+        {"name": "finds-small-touch-target", "description": ".small-link의 터치 타겟 미달을 지적"},
+        {"name": "finds-virtual-keyboard-risk", "description": "fixed 컨테이너 안 input의 가상 키보드 문제를 지적"},
+        {"name": "uses-report-format", "description": "테이블 형식의 구조화된 리포트를 출력"}
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "mobile-review-workspace/test-files/Toolbar.svelte 모바일에서 문제 없는지 확인해줘",
+      "expected_output": "키보드 모디파이어 의존 2건(shiftKey, ctrlKey/metaKey), mouseenter/mouseleave 이벤트 2건, 터치 타겟 미달(28x28px), safe area 미처리(bottom: 0 fixed) 발견",
+      "files": ["mobile-review-workspace/test-files/Toolbar.svelte"],
+      "assertions": [
+        {"name": "finds-modifier-key-dependency", "description": "shiftKey/ctrlKey/metaKey 의존을 지적"},
+        {"name": "finds-mouse-events", "description": "mouseenter/mouseleave 이벤트 사용을 지적"},
+        {"name": "finds-small-touch-target", "description": "28x28px 버튼의 터치 타겟 미달을 지적"},
+        {"name": "finds-safe-area-missing", "description": "bottom:0 fixed 요소의 safe area 미처리를 지적"},
+        {"name": "uses-report-format", "description": "구조화된 리포트 형식으로 출력"}
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "mobile-review-workspace/test-files/Card.svelte 이 컴포넌트 터치 디바이스에서 잘 동작할지 봐줘",
+      "expected_output": "모바일 이슈 없음. false positive 없이 통과해야 함",
+      "files": ["mobile-review-workspace/test-files/Card.svelte"],
+      "assertions": [
+        {"name": "no-false-positives", "description": "존재하지 않는 이슈를 보고하지 않음"},
+        {"name": "confirms-clean", "description": "이슈 없음을 명확히 알려줌"}
+      ]
+    }
+  ]
+}

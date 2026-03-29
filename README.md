@@ -7,6 +7,7 @@ AI Agent Skills following the [Agent Skills](https://agentskills.io) standard.
 | Skill | Description |
 |-------|-------------|
 | [color-contrast](skills/color-contrast/) | WCAG 2.1 color contrast checking via the `ccr` CLI |
+| [mobile-review](skills/mobile-review/) | Mobile usability review for web UI components |
 
 ## Installation
 
