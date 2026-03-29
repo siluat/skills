@@ -1,13 +1,13 @@
 ---
 name: color-contrast
 description: |
-  WCAG 2.1 color contrast checking via the `ccr` CLI. Triggers on: color contrast,
-  accessibility check, WCAG compliance, contrast ratio, foreground/background colors,
-  design system audit, color suggestion, accessible color, a11y color.
-
-  Use when: checking if colors meet WCAG AA/AAA, suggesting accessible alternatives,
-  auditing design system palettes, validating contrast in CI, or working with color
-  values that need accessibility verification.
+  WCAG 2.1 color contrast checking and accessible color suggestion via the `ccr` CLI.
+  Use this skill whenever the user mentions color contrast, accessibility of colors,
+  WCAG compliance, contrast ratio, readability of color combinations, foreground/background
+  color pairing, design system color audit, a11y colors, or asks if specific colors
+  "work together" or are "readable". Also trigger when reviewing CSS/design tokens for
+  accessibility, suggesting accessible alternative colors, or setting up CI contrast
+  validation.
 license: MIT
 metadata:
   author: siluat
@@ -92,6 +92,15 @@ ccr 'rgb(0, 0, 0)' 'hsl(0 0% 100%)'
 | 2    | Error (invalid color, missing arguments) |
 
 Without `--level`, the CLI always exits 0 (just prints results).
+
+## CLI Availability
+
+If `ccr` is not available, use `npx @siluat/color-contrast-cli` as a drop-in replacement. All examples below use `ccr` for brevity — substitute `npx @siluat/color-contrast-cli` if not installed globally.
+
+```bash
+# Check before running
+command -v ccr >/dev/null 2>&1 || alias ccr='npx @siluat/color-contrast-cli'
+```
 
 ## Common Patterns for Agents
 

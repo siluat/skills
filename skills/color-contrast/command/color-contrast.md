@@ -6,13 +6,7 @@ Load the color-contrast skill and help with WCAG color contrast checking: verify
 
 ## Workflow
 
-### Step 1: Load color-contrast skill
-
-```text
-skill({ name: 'color-contrast' })
-```
-
-### Step 2: Identify task type from user request
+### Step 1: Identify task type from user request
 
 Analyze $ARGUMENTS to determine:
 
@@ -21,7 +15,7 @@ Analyze $ARGUMENTS to determine:
 
 Use the decision tree in SKILL.md to select relevant reference files.
 
-### Step 3: Read relevant reference files
+### Step 2: Read relevant reference files
 
 | Task | Files to Read |
 |------|---------------|
@@ -31,7 +25,7 @@ Use the decision tree in SKILL.md to select relevant reference files.
 | Full CLI flag reference | `references/cli-usage.md` |
 | WCAG criteria questions | `references/wcag-criteria.md` |
 
-### Step 4: Execute task
+### Step 3: Execute task
 
 Run the appropriate `ccr` command(s) and interpret the results.
 
@@ -42,17 +36,9 @@ Key rules:
 - Use `--level` for pass/fail assertions
 - Use `--suggest --level` to propose fixes for failing pairs
 
-### Step 5: Summarize
+### Step 4: Summarize
 
-```text
-=== Color Contrast Check Complete ===
-
-Task: <check|suggest|audit|ci>
-Result: <pass/fail/suggestion details>
-WCAG Level: <AA|AAA>
-
-<brief summary of findings and any actions taken>
-```
+Provide a brief summary of the results. Adapt the format to the task type — a single pair check needs just the ratio and pass/fail, while a batch audit benefits from a table of results. For informational questions, answer directly without forcing a structured format.
 
 <user-request>
 $ARGUMENTS
