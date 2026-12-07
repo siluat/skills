@@ -1,4 +1,4 @@
-# siluat/skills
+# ddoramgee/skills
 
 AI Agent Skills following the [Agent Skills](https://agentskills.io) standard.
 
@@ -15,10 +15,10 @@ Install specific skills using the [skills CLI](https://skills.sh):
 
 ```bash
 # List available skills
-npx skills add siluat/skills --list
+npx skills add ddoramgee/skills --list
 
 # Install a specific skill
-npx skills add siluat/skills --skill color-contrast
+npx skills add ddoramgee/skills --skill color-contrast
 ```
 
 ## License
